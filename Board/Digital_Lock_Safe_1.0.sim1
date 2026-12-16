@@ -1,0 +1,85 @@
+<circuit version="1.1.0-SR2" rev="260312" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="0" >
+
+<item itemtype="Hd44780" CircId="Hd44780-6" mainComp="false" Show_id="true" Show_Val="false" Pos="-80,16" rotation="90" hflip="1" vflip="1" label="LCD" idLabPos="-15.8607,-29.2934" labelrot="-90" valLabPos="-16,20" valLabRot="0" Rows="2" Cols="16" />
+
+<item itemtype="Subcircuit" CircId="Uno-7" mainComp="false" Show_id="true" Show_Val="false" Pos="-228,-148" rotation="0" hflip="1" vflip="1" label="Arduino Uno" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Logic_Symbol="false">
+<mainCompProps MainCompId="mega328-109" Frequency="16 MHz" Program="../../Digital/build/arduino.avr.uno/Digital.ino.hex" Auto_Load="false" saveEepr="true" MainMcu="true" SerialMon="-1" />
+</item>
+
+<item itemtype="KeyPad" CircId="KeyPad-9" mainComp="false" Show_id="true" Show_Val="false" Pos="-360,-136" rotation="0" hflip="1" vflip="1" label="KeyPad" idLabPos="2.94294,-21.4715" labelrot="0" valLabPos="-16,20" valLabRot="0" Rows="4" Cols="4" Key_Labels="123A456B789C*0#D" />
+
+<item itemtype="Led" CircId="Led-10" mainComp="false" ShowProp="Color" Show_id="false" Show_Val="true" Pos="-356,52" rotation="180" hflip="1" vflip="-1" idLabPos="-16,-24" labelrot="0" valLabPos="11.8493,-5.66502" valLabRot="-180" Color="Red" Grounded="true" Threshold="1.8 V" MaxCurrent="30 mA" Resistance="0.6 Ω" />
+
+<item itemtype="Led" CircId="Led-11" mainComp="false" ShowProp="Color" Show_id="false" Show_Val="true" Pos="-316,96" rotation="0" hflip="-1" vflip="1" idLabPos="-16,-24" labelrot="0" valLabPos="-16,13.5663" valLabRot="0" Color="Green" Grounded="true" Threshold="3.5 V" MaxCurrent="30 mA" Resistance="0.6 Ω" />
+
+<item itemtype="Servo" CircId="Servo-13" mainComp="false" Show_id="true" Show_Val="false" Pos="-476,-64" rotation="0" hflip="-1" vflip="1" label="Servo Motor" idLabPos="-16,-40" labelrot="0" valLabPos="-16,20" valLabRot="0" Speed="0.2 _s/60º" MinPulse="1000 _µs" MaxPulse="2000 _µs" Input_High_V="2.5 V" Input_Low_V="2.5 V" Input_Imped="1000 MΩ" />
+
+<item itemtype="AudioOut" CircId="AudioOut-15" mainComp="false" Show_id="true" Show_Val="false" Pos="-344,-180" rotation="0" hflip="1" vflip="1" label="Buzzer" idLabPos="-20,-36" labelrot="0" valLabPos="-16,20" valLabRot="0" Buzzer="true" Impedance="8 Ω" Frequency="1 kHz" />
+
+<item itemtype="Ground" CircId="Ground-16" mainComp="false" Show_id="false" Show_Val="false" Pos="-540,-156" rotation="0" hflip="1" vflip="1" label="Ground-16" idLabPos="-16,8" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="Resistor" CircId="Resistor-25" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="-264,96" rotation="0" hflip="1" vflip="1" label="Resistor-25" idLabPos="-16,-24" labelrot="0" valLabPos="-16,6" valLabRot="0" Resistance="100 Ω" />
+
+<item itemtype="Resistor" CircId="Resistor-27" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="-296,52" rotation="0" hflip="1" vflip="1" label="Resistor-27" idLabPos="-16,-24" labelrot="0" valLabPos="-16,6" valLabRot="0" Resistance="100 Ω" />
+
+<item itemtype="Node" CircId="Node-17" mainComp="false" Pos="-404,-176" />
+
+<item itemtype="Node" CircId="Node-22" mainComp="false" Pos="-36,-60" />
+
+<item itemtype="Connector" uid="Connector-13" startpinid="Hd44780-6-PinRS" endpinid="Uno-7-A0" pointList="-16,-104,-76,-104,-76,-92" />
+
+<item itemtype="Connector" uid="Connector-14" startpinid="Hd44780-6-PinEn" endpinid="Uno-7-A1" pointList="-16,-88,-76,-88,-76,-100" />
+
+<item itemtype="Connector" uid="Connector-15" startpinid="Hd44780-6-dataPin4" endpinid="Uno-7-A2" pointList="-16,-48,-76,-48,-76,-108" />
+
+<item itemtype="Connector" uid="Connector-16" startpinid="Hd44780-6-dataPin5" endpinid="Uno-7-A3" pointList="-16,-40,-68,-40,-68,-116,-76,-116" />
+
+<item itemtype="Connector" uid="Connector-17" startpinid="Hd44780-6-dataPin6" endpinid="Uno-7-A4" pointList="-16,-32,-60,-32,-60,-124,-76,-124" />
+
+<item itemtype="Connector" uid="Connector-18" startpinid="Hd44780-6-dataPin7" endpinid="Uno-7-A5" pointList="-16,-24,-52,-24,-52,-132,-76,-132" />
+
+<item itemtype="Connector" uid="Connector-43" startpinid="AudioOut-15-rPin" endpinid="Node-17-1" pointList="-360,-180,-360,-176,-404,-176" />
+
+<item itemtype="Connector" uid="Connector-44" startpinid="Servo-13-in1" endpinid="Node-17-0" pointList="-428,-64,-404,-64,-404,-176" />
+
+<item itemtype="Connector" uid="Connector-45" startpinid="Node-17-2" endpinid="Ground-16-Gnd" pointList="-404,-176,-540,-176,-540,-172" />
+
+<item itemtype="Connector" uid="Connector-54" startpinid="Hd44780-6-PinRW" endpinid="Uno-7-GND0" pointList="-16,-96,-76,-96,-76,-68" />
+
+<item itemtype="Connector" uid="Connector-63" startpinid="Hd44780-6-dataPin2" endpinid="Node-22-1" pointList="-16,-64,-36,-64,-36,-60" />
+
+<item itemtype="Connector" uid="Connector-64" startpinid="Servo-13-in0" endpinid="Node-22-0" pointList="-428,-80,-428,-160,-264,-160,-264,-180,-36,-180,-36,-60" />
+
+<item itemtype="Connector" uid="Connector-65" startpinid="Node-22-2" endpinid="Uno-7-5V0" pointList="-36,-60,-76,-60,-76,-52" />
+
+<item itemtype="Connector" uid="Connector-66" startpinid="Hd44780-6-dataPin1" endpinid="Uno-7-GND1" pointList="-16,-72,-76,-72,-76,-60" />
+
+<item itemtype="Connector" uid="Connector-76" startpinid="Resistor-25-lPin" endpinid="Led-11-lPin" pointList="-280,96,-300,96" />
+
+<item itemtype="Connector" uid="Connector-81" startpinid="Resistor-27-lPin" endpinid="Led-10-lPin" pointList="-312,52,-340,52" />
+
+<item itemtype="Connector" uid="Connector-82" startpinid="Resistor-27-rPin" endpinid="Uno-7-12" pointList="-280,52,-280,4,-248,4,-248,-28,-220,-28" />
+
+<item itemtype="Connector" uid="Connector-87" startpinid="Resistor-25-rPin" endpinid="Uno-7-13" pointList="-248,96,-248,24,-256,24,-256,-20,-220,-20" />
+
+<item itemtype="Connector" uid="Connector-104" startpinid="Servo-13-in2" endpinid="Uno-7-10" pointList="-428,-48,-232,-48,-232,-44,-220,-44" />
+
+<item itemtype="Connector" uid="Connector-121" startpinid="AudioOut-15-lPin" endpinid="Uno-7-11" pointList="-360,-188,-400,-188,-400,-220,-244,-220,-244,-36,-220,-36" />
+
+<item itemtype="Connector" uid="Connector-118" startpinid="KeyPad-9-Pin5" endpinid="Uno-7-7" pointList="-344,-64,-344,-56,-240,-56,-240,-76,-220,-76" />
+
+<item itemtype="Connector" uid="Connector-117" startpinid="KeyPad-9-Pin4" endpinid="Uno-7-6" pointList="-360,-64,-360,-52,-236,-52,-236,-84,-220,-84" />
+
+<item itemtype="Connector" uid="Connector-116" startpinid="KeyPad-9-Pin3" endpinid="Uno-7-5" pointList="-296,-80,-276,-80,-276,-92,-220,-92" />
+
+<item itemtype="Connector" uid="Connector-115" startpinid="KeyPad-9-Pin2" endpinid="Uno-7-4" pointList="-296,-96,-268,-96,-268,-100,-220,-100" />
+
+<item itemtype="Connector" uid="Connector-114" startpinid="KeyPad-9-Pin1" endpinid="Uno-7-3" pointList="-296,-112,-236,-112,-236,-108,-220,-108" />
+
+<item itemtype="Connector" uid="Connector-113" startpinid="KeyPad-9-Pin0" endpinid="Uno-7-2" pointList="-296,-128,-232,-128,-232,-116,-220,-116" />
+
+<item itemtype="Connector" uid="Connector-122" startpinid="KeyPad-9-Pin6" endpinid="Uno-7-9" pointList="-328,-64,-328,-40,-228,-40,-228,-52,-220,-52" />
+
+<item itemtype="Connector" uid="Connector-123" startpinid="KeyPad-9-Pin7" endpinid="Uno-7-8" pointList="-312,-64,-228,-64,-228,-60,-220,-60" />
+
+</circuit>
