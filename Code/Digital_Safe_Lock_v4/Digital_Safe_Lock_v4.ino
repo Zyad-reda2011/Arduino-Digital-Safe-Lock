@@ -2,6 +2,7 @@
 #include <Servo.h>
 #include <Keypad.h>
 
+// Setup for LCD I2C (address , number of columns , number of rows)
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 Servo lockServo;
 
@@ -19,7 +20,11 @@ Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, 4, 4);
 #define RED_LED   12
 #define GREEN_LED 13
 #define SERVO_PIN 10
+
 #define BUZZER    11
+const int LOCKED_POS = 0;    // servo angle when locked
+const int OPEN_POS   = 90;   // servo angle when open
+bool isOpen = false;
 
 const int MIN_LEN      = 4;
 const int MAX_LEN      = 8;
@@ -52,25 +57,46 @@ void prompt() {
 }
 
 void unlock() {
-  show("Access Granted!", "");
+  show("Access Granted!", "Press C to lock");
   digitalWrite(RED_LED, LOW);
   digitalWrite(GREEN_LED, HIGH);
-  lockServo.write(0);
-  delay(3000);
-  lockServo.write(90);
+  lockServo.write(OPEN_POS);
+  isOpen = true;
+  successSound();
+}
+void lockDoor() {
+  lockServo.write(LOCKED_POS);
   digitalWrite(GREEN_LED, LOW);
   digitalWrite(RED_LED, HIGH);
+  isOpen = false;
+  show("Door Locked", "");
+  delay(1000);
   prompt();
 }
 
 void lockout() {
   step = 0;
+  show("LOCKED OUT", "Wait " + String(LOCKOUT_SECS) + "s");
+  lockoutSound();
   for (int s = LOCKOUT_SECS; s > 0; s--) {
     show("LOCKED OUT", "Wait " + String(s) + "s");
     delay(1000);
   }
   attempts = 0;
+  beep(200);                // short beep when the lockout ends
   prompt();
+}
+void successSound() {       // two quick beeps
+  beep(100);
+  delay(100);
+  beep(100);
+}
+
+void lockoutSound() {       // three long beeps
+  for (int i = 0; i < 3; i++) {
+    beep(400);
+    delay(200);
+  }
 }
 
 void wrongPin() {
@@ -119,11 +145,12 @@ void setup() {
   Serial.begin(9600);
   lcd.init();
   lcd.backlight();
+  lockServo.write(LOCKED_POS);
   pinMode(RED_LED, OUTPUT);
   pinMode(GREEN_LED, OUTPUT);
   pinMode(BUZZER, OUTPUT);
   lockServo.attach(SERVO_PIN);
-  lockServo.write(90);
+  lockServo.write(0);
   digitalWrite(RED_LED, HIGH);
   prompt();
 }
@@ -133,14 +160,22 @@ void loop() {
   char key = keypad.getKey();
   if (!key) return;
 
-  Serial.print("Key pressed: ");   // <-- add these two lines
+  beep(50);                          // sound on every key press
+
+  Serial.print("Key pressed: ");
   Serial.println(key);
+
+  // While the door is open, only C does anything
+  if (isOpen) {
+    if (key == 'C') lockDoor();
+    return;
+  }
+
   if (key >= '0' && key <= '9') {
     if (entered.length() < MAX_LEN) {
       entered += key;
       lcd.setCursor(entered.length() - 1, 1);
       lcd.print('*');
-      beep(50);
     }
   }
   else if (key == '#') submit();
